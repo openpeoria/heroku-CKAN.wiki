@@ -72,9 +72,7 @@ workon ckan
 In your terminal, type the following commands:
 
 ```bash
-pip install setuptools==36.1
-pip install -e git+https://github.com/ckan/ckan.git@ckan-2.8.3#egg=ckan
-pip install -r dev-requirements.txt -r requirements.txt 
+pip install -r requirements.txt -r dev-requirements.txt 
 ```
 ## 3. Install PostgreSQL
 

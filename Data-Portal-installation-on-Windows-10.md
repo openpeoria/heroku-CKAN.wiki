@@ -2,7 +2,7 @@ Tested with CKAN 2.8.3 on Windows 10
 
 # Prerequisites
 
-## 1. [Open the terminal](https://support.apple.com/guide/terminal/apd5265185d-f365-44cb-8b09-71a064a42125/2.8/mac/10.13)
+## 1. [Open the Command Prompt](https://www.lifewire.com/how-to-open-command-prompt-2618089)
 
 ## 2. Install build tools: 
 
@@ -34,7 +34,7 @@ pip install virtualenvwrapper-win
 
 ![clone repo](https://help.github.com/assets/images/help/repository/clone-repo-clone-url-button.png)
 
-- In the Clone with HTTPs section, click the clipboard icon to copy the clone URL for the repository. 
+- In the HTTPS section, click the clipboard icon to copy the URL. 
 
 ![https clone](https://help.github.com/assets/images/help/repository/https-url-clone.png)
 

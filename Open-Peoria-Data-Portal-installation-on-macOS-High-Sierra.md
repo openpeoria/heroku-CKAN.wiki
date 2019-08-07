@@ -41,7 +41,7 @@ cd ~/Documents/Projects
 
 Type `git clone`, and then paste the URL you copied earlier. It will look like this, with your GitHub username instead of `YOUR-USERNAME`: `git clone https://github.com/YOUR-USERNAME/data-portal`
 
-- Press Enter. Your local clone will be created.
+- Press **Enter**. Your local clone will be created.
 
 # Installation
 

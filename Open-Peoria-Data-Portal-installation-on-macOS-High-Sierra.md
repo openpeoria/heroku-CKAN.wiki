@@ -30,7 +30,7 @@ cd ~/Documents/Projects
 
 ## 1. Create and activate a virtual environment
 
-### virtualenv
+### If you installed `virtualenv` without `virtualenvwrapper`
 
 In your terminal, type the following commands:
 
@@ -40,15 +40,16 @@ virtualenv -p /usr/bin/python2.7 venv
 source venv/bin/activate
 ```
 
-### virtualenvwrapper
+### If you installed `virtualenvwrapper`
 
-If you have virtualenvwrapper, type the following instead:
+Type the following instead:
 
 ```bash
 cd data-portal
 mkvirtualenv --no-site-packages --python=python2.7 ckan
 workon ckan
 ```
+
 ## 2. Install requirements
 
 In your terminal, type the following commands:
@@ -133,4 +134,3 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN
 Reference: 
 * [How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
-* [Apache Solr](http://lucene.apache.org/solr/)

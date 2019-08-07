@@ -53,7 +53,7 @@ In your terminal, type the following commands:
 
 ```bash
 cd data-portal
-virtualenv -p /usr/bin/python2.7 venv
+virtualenv --no-site-packages --python=python2.7 venv
 source venv/bin/activate
 ```
 
@@ -72,6 +72,8 @@ workon ckan
 In your terminal, type the following commands:
 
 ```bash
+pip install setuptools==36.1
+pip install -e git+https://github.com/ckan/ckan.git@ckan-2.8.3#egg=ckan
 pip install -r dev-requirements.txt -r requirements.txt 
 ```
 ## 3. Install PostgreSQL
@@ -92,35 +94,42 @@ In your terminal, type the following command:
 
 ```bash
 sudo port install postgresql11 postgresql11-server
+sudo mkdir -p /opt/local/var/db/postgresql11/defaultdb
+sudo su postgres -c 'cd /opt/local/var/db/postgresql11 && /opt/local/lib/postgresql11/bin/initdb -D /opt/local/var/db/postgresql11/defaultdb'
 ```
 
-## 4. Find the PostgreSQL username
-
-In your terminal, type the following command:
-
-```bash
-dscl . list /Users | grep postgres
-```
-
-You should see a value of either `postgres` or `_postgres`. Remember this value for the remaining steps.
-
-## 5. Start PostgreSQL
+## 4. Start PostgreSQL
 
 Note: If you are using Postgres.app, make sure you have installed the [CLI Tools](https://postgresapp.com/documentation/cli-tools.html) first.
 
-In your terminal, type the following command (you may need to replace the user with the one obtained above in step 4):
+In your terminal, type the following command:
+
+### If you installed Postgres.app
 
 ```bash
 sudo -u postgres pg_ctl start
 ```
 
-## 6. Create a PostgreSQL user
+### If you installed Homebrew
+
+```bash
+sudo -u postgres pg_ctl start
+```
+
+### If you installed MacPorts
+
+```bash
+sudo -u postgres pg_ctl -D /opt/local/var/db/postgresql11/defaultdb start
+sudo -u postgres /opt/local/lib/postgresql11/bin/pg_ctl -D /opt/local/var/db/postgresql11/defaultdb start
+```
+
+## 5. Create a PostgreSQL user
 
 ```bash
 sudo -u postgres createuser -U postgres ckan_default
 ```
 
-## 7. Create a PostgreSQL database
+## 6. Create a PostgreSQL database
 
 ```bash
 sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
@@ -130,18 +139,18 @@ Open `development.ini` and edit the following line to replace it with the passwo
 
 `sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default`
 
-## 8. Create database tables
+## 7. Create database tables
 
 ```bash
-paster db init -c development.ini
+paster --plugin=ckan db init -c development.ini
 ```
 
 You should see `Initialising DB: SUCCESS`
 
-## 9. Start ckan
+## 8. Start ckan
 
 ```bash
-paster serve development.ini
+paster --plugin=ckan serve development.ini
 ```
 
 You should see `serving on http://127.0.0.1:5000`

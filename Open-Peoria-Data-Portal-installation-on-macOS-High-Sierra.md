@@ -13,9 +13,24 @@ Tested with CKAN 2.8.3 on macOS 10.13.6
 
 `*` these are free third-party package managers used to install some of CKAN's dependencies. Use Homebrew if you are new to software development. Use MacPorts if you are experienced with software development and don't mind installing [Xcode Command Line Tools.](https://developer.apple.com/download/more/)
 
-## 3. [Fork](https://help.github.com/en/articles/fork-a-repo#fork-an-example-repository) the [openpeoria/data-portal repo](https://github.com/openpeoria/data-portal).
+## 3. [Setup Git](https://help.github.com/en/articles/set-up-git#setting-up-git)
 
-## 4. Clone your forked repo
+## 4. Fork the [openpeoria/data-portal repo](https://github.com/openpeoria/data-portal)
+
+- In the top-right corner of the page, click **Fork**. 
+
+![fork button](https://help.github.com/assets/images/help/repository/fork_button.jpg)
+
+## 5. Clone your forked repo
+
+- On GitHub, navigate to your fork of the data-portal repository
+- Under the repository name, click **Clone or download**
+
+![clone repo](https://help.github.com/assets/images/help/repository/clone-repo-clone-url-button.png)
+
+- In the Clone with HTTPs section, click the clipboard icon to copy the clone URL for the repository. 
+
+![https clone](https://help.github.com/assets/images/help/repository/https-url-clone.png)
 
 In your terminal, type the following commands
 
@@ -24,7 +39,9 @@ mkdir -p ~/Documents/Projects
 cd ~/Documents/Projects
 ```
 
-[Now follow these steps](https://help.github.com/en/articles/fork-a-repo#keep-your-fork-synced)
+Type `git clone`, and then paste the URL you copied earlier. It will look like this, with your GitHub username instead of `YOUR-USERNAME`: `git clone https://github.com/YOUR-USERNAME/data-portal`
+
+- Press Enter. Your local clone will be created.
 
 # Installation
 

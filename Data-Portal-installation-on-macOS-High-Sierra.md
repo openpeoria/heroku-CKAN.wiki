@@ -101,6 +101,14 @@ git config --global user.email "your@email.address"
 brew install postgresql@10
 ```
 
+### Magic (implementation of the file command)
+
+1. install libmagic
+
+```bash
+brew install libmagic
+```
+
 # Git and GitHub
 
 ## Fork the `openpeoria/data-portal` repo

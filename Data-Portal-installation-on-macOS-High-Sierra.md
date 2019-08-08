@@ -170,9 +170,11 @@ sudo createuser -U postgres ckan_default
 sudo createdb -U postgres -O ckan_default ckan_default -E utf-8
 ```
 
-4. Open the `development.ini` file and edit line 47 to replace `password` with the password you chose in step 3 above.
+4. Open the `development.ini` file and edit line 47 
 
 `sqlalchemy.url = postgresql://ckan_default:password@localhost/ckan_default`
+
+to replace `password` with the password you chose in step 3 above.
 
 ```bash
 open development.ini

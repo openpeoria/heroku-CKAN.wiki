@@ -2,148 +2,168 @@ Tested with CKAN 2.8.3 on Windows 10
 
 # Prerequisites
 
-## 1. [Open the Command Prompt](https://www.lifewire.com/how-to-open-command-prompt-2618089)
+## Open the Command Prompt
 
-## 2. Install build tools: 
+1. Click the windows button in the lower-left corner of the screen
+2. Type "cmd" into the search field
+3. When the selection says "Command Prompt", press **Enter**
 
- - [Python 2](https://docs.python-guide.org/starting/install/win/)
- - [virtualenv](https://docs.python-guide.org/dev/virtualenvs/#lower-level-virtualenv)
+![](https://www.lifewire.com/thmb/XpNsxaLX2gymPkvkGMdD_UwahDI=/960x0/filters:no_upscale():max_bytes(150000):strip_icc()/002_how-to-open-command-prompt-2618089-5c6467fbc9e77c0001566ec6.jpg)
+
+## Open the PowerShell
+
+1. Click the windows button in the lower-left corner of the screen
+2. Type "power" into the search field
+3. When the selection says "PowerShell", press **Enter**
+
+## Install required software
+
+### Python 2 (the CKAN data portal does not yet support Python 3)
+
+1. Install Python 2.7 ([python-2.7.16.msi](https://www.python.org/ftp/python/2.7.16/python-2.7.16.msi) / [python-2.7.16.amd64.msi](https://www.python.org/ftp/python/2.7.16/python-2.7.16.amd64.msi))
+
+2. Add the `Python27` directory to your `PATH` so your system has access to the Python commands by typing the following command in `powershell`:
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", "$env:Path;C:\Python27\;C:\Python27\Scripts\", "User")
+```
+
+3. Install `virtualenv` to manage your Python environments by typing the following command in the **Command Prompt**:
 
 ```bash
 pip install virtualenv
 ```
 
- - [optional] [virtualenvwrapper](https://docs.python-guide.org/dev/virtualenvs/#virtualenvwrapper)
+### Git (distributed version control software)
+
+1. install Git ([Git-2.22.0-32-bit.exe](https://github.com/git-for-windows/git/releases/download/v2.22.0.windows.1/Git-2.22.0-32-bit.exe) / [Git-2.22.0-64-bit.exe](https://github.com/git-for-windows/git/releases/download/v2.22.0.windows.1/Git-2.22.0-64-bit.exe))
+
+2. Open the **Git Bash** desktop icon. The following steps must be completed by typing the commands in the **Git Bash**.
+
+3. Set your name (replace `Your Name` with your first and last name, e.g., `Reuben Cummings`):
 
 ```bash
-pip install virtualenvwrapper-win
+git config --global user.name "Your Name"
 ```
 
-## 3. [Setup Git](https://help.github.com/en/articles/set-up-git#setting-up-git)
+3. Set your commit email address (replace `your@email.address` with your email address, e.g., `reubano@gmail.com`):
 
-## 4. Fork the [openpeoria/data-portal repo](https://github.com/openpeoria/data-portal)
+Note: This should be the same email address you used to signup for your GitHub account
 
-- In the top-right corner of the page, click **Fork**. 
+```bash
+git config --global user.email "your@email.address"
+```
+
+4. Check that both configurations have been set correctly:
+
+```bash
+git config --global --list
+```
+
+### PostgreSQL (relational database)
+
+1. install [pgadmin4-4.11-x86.exe](https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v4.11/windows/pgadmin4-4.11-x86.exe)
+
+# Git and GitHub
+
+## Fork the `openpeoria/data-portal` repo
+
+1. In the top-right corner of the [repo page](https://github.com/openpeoria/data-portal), click **Fork**. 
 
 ![fork button](https://help.github.com/assets/images/help/repository/fork_button.jpg)
 
-## 5. Clone your forked repo
+## Clone your forked repo
 
-- On GitHub, navigate to your fork of the data-portal repository
-- Under the repository name, click **Clone or download**
+1. On GitHub, navigate to **your** fork of the data-portal repository, e.g., `https://github.com/yourusername/data-portal`
+
+2. Under the repository name, click **Clone or download**
 
 ![clone repo](https://help.github.com/assets/images/help/repository/clone-repo-clone-url-button.png)
 
-- In the HTTPS section, click the clipboard icon to copy the URL. 
+3. In the Clone with HTTPs section, click the clipboard icon to copy the clone URL for the repository. 
 
 ![https clone](https://help.github.com/assets/images/help/repository/https-url-clone.png)
 
-In your terminal, type the following commands
+4. Create a directory to hold the cloned project by typing the following commands in the **Git Bash**:
 
 ```bash
-mkdir -p ~/Documents/Projects
-cd ~/Documents/Projects
+mkdir Projects
+cd Projects
 ```
 
-Type `git clone`, and then paste the URL you copied earlier. It will look like this, with your GitHub username instead of `YOUR-USERNAME`: `git clone https://github.com/YOUR-USERNAME/data-portal`
+5. Type `git clone`, and then paste the URL you copied in step 3 above. It will look like `git clone https://github.com/YOUR-USERNAME/data-portal`, but with your GitHub username instead of `YOUR-USERNAME`.
 
-- Press **Enter**. Your local clone will be created.
+6. Press **Enter**. Your local clone will be created.
 
-# Installation
+# Portal Setup
 
-## 1. Create and activate a virtual environment
+## Python environment setup
 
-### If you installed `virtualenv` without `virtualenvwrapper`
+The following steps must be completed by typing the commands in the **Command Prompt**.
 
-In your terminal, type the following commands:
+1. Create and activate a virtual environment:
 
 ```bash
-cd data-portal
+cd %USERPROFILE%\Projects\data-portal
 virtualenv --no-site-packages --python=python2.7 venv
 source venv/bin/activate
 ```
 
-### If you installed `virtualenvwrapper`
-
-Type the following instead:
+2. Install required Python libraries
 
 ```bash
-cd data-portal
-mkvirtualenv --no-site-packages --python=python2.7 ckan
-workon ckan
+pip install -r requirements.txt -r dev-requirements.txt python-magic-bin
 ```
 
-## 2. Install requirements
+## PostgreSQL setup
 
-In your terminal, type the following commands:
+### Ensure the server is running
+
+1. Open [http://localhost:5050](http://localhost:5050), and you should see the pgAdmin4 client.
+
+![](https://linuxhint.com/wp-content/uploads/2018/06/p1-2.png)
+
+### Create a PostgreSQL user
+
+1. Navigate to **Servers -> Databases -> Login/Group Roles** from the left-hand side tree control 
+
+2. Right click on **Login/Group Roles**, select **Create**, and click on **Login/Group Roles… **
+
+3. In the dialog box, type `ckan_default` in **Name** field
+
+4. Click on the **Definition** tab and enter a user password
+
+![](https://linuxhint.com/wp-content/uploads/2018/06/p3-2.png)
+
+5. Click on **Privileges** tab and enable the permission for `Can login?` and `Create databases`
+
+![](https://linuxhint.com/wp-content/uploads/2018/06/p4-2.png)
+
+6. Click **Save**
+
+### Create a PostgreSQL database
+
+1. Right click on **Databases**, select **Create**, and click **Database…**
+
+2. In the dialog box, type `ckan_default` in **Database** field
+
+3. In the dialog box, select `ckan_default` as the **Owner**
+
+## PostgreSQL initialization
+
+The following steps must be completed by typing the commands in the **Command Prompt**.
+
+1. Open the `development.ini` file and edit line 47 
+
+`sqlalchemy.url = postgresql://ckan_default:password@localhost/ckan_default`
+
+to replace `password` with the password you chose in step 3 above.
 
 ```bash
-pip install -r requirements.txt -r dev-requirements.txt 
-```
-## 3. Install PostgreSQL
-
-###  If you haven't installed either Homebrew or MacPorts
-
-[Download Postgres.app](https://postgresapp.com/downloads.html)
-
-### If you installed Homebrew
-
-```bash
-brew install postgresql
+Notepad development.ini
 ```
 
-### If you installed MacPorts
-
-In your terminal, type the following command:
-
-```bash
-sudo port install postgresql11 postgresql11-server
-sudo mkdir -p /opt/local/var/db/postgresql11/defaultdb
-sudo su postgres -c 'cd /opt/local/var/db/postgresql11 && /opt/local/lib/postgresql11/bin/initdb -D /opt/local/var/db/postgresql11/defaultdb'
-```
-
-## 4. Start PostgreSQL
-
-Note: If you are using Postgres.app, make sure you have installed the [CLI Tools](https://postgresapp.com/documentation/cli-tools.html) first.
-
-In your terminal, type the following command:
-
-### If you installed Postgres.app
-
-```bash
-sudo -u postgres pg_ctl start
-```
-
-### If you installed Homebrew
-
-```bash
-sudo -u postgres pg_ctl start
-```
-
-### If you installed MacPorts
-
-```bash
-sudo -u postgres pg_ctl -D /opt/local/var/db/postgresql11/defaultdb start
-sudo -u postgres /opt/local/lib/postgresql11/bin/pg_ctl -D /opt/local/var/db/postgresql11/defaultdb start
-```
-
-## 5. Create a PostgreSQL user
-
-```bash
-sudo -u postgres createuser -U postgres ckan_default
-```
-
-## 6. Create a PostgreSQL database
-
-```bash
-sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
-```
-
-Open `development.ini` and edit the following line to replace it with the password you chose above.
-
-`sqlalchemy.url = postgresql://ckan_default:<pass>@localhost/ckan_default`
-
-## 7. Create database tables
+2. Create database tables
 
 ```bash
 paster --plugin=ckan db init -c development.ini
@@ -151,7 +171,7 @@ paster --plugin=ckan db init -c development.ini
 
 You should see `Initialising DB: SUCCESS`
 
-## 8. Start ckan
+6. Start ckan
 
 ```bash
 paster --plugin=ckan serve development.ini
@@ -159,8 +179,10 @@ paster --plugin=ckan serve development.ini
 
 You should see `serving on http://127.0.0.1:5000`
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
+7. Open [http://localhost:5000](http://localhost:5000), and you should see the CKAN front page.
 
 Reference: 
-* [How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
+* [How to Install CKAN 2.5.2 on Windows 7](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-2.5.2-on-Windows-7)
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
+* [The Hitchhiker’s Guide to Python!](https://docs.python-guide.org/)
+* [PGAdmin4 Tutorial Beginners](https://linuxhint.com/pgadmin4_tutorial_beginners/)

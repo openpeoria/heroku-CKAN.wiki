@@ -93,6 +93,12 @@ Note: This should be the same email address you used to signup for your GitHub a
 git config --global user.email "your@email.address"
 ```
 
+4. Check that both configurations have been set correctly
+
+```bash
+git config --global --list
+```
+
 ### PostgreSQL (relational database)
 
 1. install

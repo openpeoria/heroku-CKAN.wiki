@@ -9,7 +9,7 @@ Tested with CKAN 2.8.3 on Ubuntu 18.04.3
 1. Install Python 2.7
 
 ```bash
-sudo apt-get install python-dev postgresql libpq-dev python-pip 
+sudo apt-get install python-dev python-pip 
 ```
 
 3. Install `virtualenv` to manage your Python environments
@@ -51,7 +51,7 @@ git config --global --list
 1. install
 
 ```bash
-sudo apt-get install postgresql
+sudo apt-get install postgresql libpq-dev
 ```
 
 ### Magic (implementation of the file command)
@@ -59,7 +59,7 @@ sudo apt-get install postgresql
 1. install libmagic
 
 ```bash
-brew install libmagic
+sudo apt-get install libmagic-dev
 ```
 
 # Git and GitHub
@@ -160,6 +160,4 @@ You should see `serving on http://127.0.0.1:5000`
 7. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
 
 Reference: 
-* [How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
-* [The Hitchhiker’s Guide to Python!](https://docs.python-guide.org/)

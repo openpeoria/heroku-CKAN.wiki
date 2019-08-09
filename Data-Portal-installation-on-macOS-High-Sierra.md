@@ -188,7 +188,11 @@ sudo createdb -U postgres -O ckan_default ckan_default -E utf-8
 
 `sqlalchemy.url = postgresql://ckan_default:password@localhost/ckan_default`
 
-to replace `password` with the password you chose in step 3 above.
+to remove `:password` so that it looks like this 
+
+`sqlalchemy.url = postgresql://ckan_default@localhost/ckan_default`
+
+Note: if you created a database password, replace `password` with your password.
 
 ```bash
 open development.ini

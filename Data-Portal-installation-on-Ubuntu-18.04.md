@@ -116,19 +116,19 @@ pip install -r requirements.txt -r dev-requirements.txt
 1. start the server
 
 ```bash
-sudo pg_ctl -D /usr/local/var/postgres start
+sudo -u postgres pg_ctl -D /usr/local/var/postgres start
 ```
 
 2. Create a PostgreSQL user
 
 ```bash
-sudo createuser -U postgres ckan_default
+sudo -u postgres createuser -U postgres ckan_default
 ```
 
 3. Create a PostgreSQL database
 
 ```bash
-sudo createdb -U postgres -O ckan_default ckan_default -E utf-8
+sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
 ```
 
 4. Open the `development.ini` file and edit line 47 

@@ -1,4 +1,4 @@
-Tested with CKAN 2.8.3 on macOS 10.13.6
+Tested with CKAN 2.8.3 on Ubuntu 18.04.3
 
 # Prerequisites
 

@@ -2,53 +2,6 @@ Tested with CKAN 2.8.3 on Ubuntu 18.04.3
 
 # Prerequisites
 
-## Open the terminal
-
-1. Click the magnifying glass in the upper-right corner of the menu bar, or press Command-Space bar. (Spotlight Search)
-
-![](https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/highsierra/macos-high-sierra-menu-bar-spotlight-crop.jpg)
-
-2. Type "Terminal" into the search field
-3. When the selection says "Terminal.app", press **Enter**
-
-## Install build tools
-
-### Xcode Command Line Tools (gives your mac a C compiler)
-
-1. In your terminal, type the following command:
-
-```bash
-xcode-select --install
-```
-
-### Homebrew (third-party macOS package manager)
-
-#### install 
-
-1. In your terminal, type the following command:
-
-```bash
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
-
-2. The script will explain what changes it will make and prompt you before the installation begins.
-
-#### configure 
-
-Now you will update your `PATH` environment variable so your system has access to the Homebrew commands
-
-3. Ensure you have `~/.profile` file by typing the following command in your terminal:
-
-```bash
-touch ~/.profile
-```
-
-4. Add the Homebrew directory to your `PATH` by typing the following command in your terminal
-
-```bash
-echo "export PATH=\"/usr/local/bin:/usr/local/sbin:$PATH\"" >> ~/.profile
-```
-
 ## Install required software
 
 ### Python 2 (the CKAN data portal does not yet support Python 3)
@@ -56,19 +9,13 @@ echo "export PATH=\"/usr/local/bin:/usr/local/sbin:$PATH\"" >> ~/.profile
 1. Install Python 2.7
 
 ```bash
-brew install python@2
-```
-
-2. Add the `python@2` directory to your `PATH` so your system has access to the Python commands
-
-```bash
-echo "export PATH=\"/usr/local/opt/python@2/libexec/bin:$PATH\"" >> ~/.profile
+sudo apt-get install python-dev postgresql libpq-dev python-pip 
 ```
 
 3. Install `virtualenv` to manage your Python environments
 
 ```bash
-pip install virtualenv
+sudo apt-get install python-virtualenv
 ```
 
 ### Git (distributed version control software)
@@ -76,7 +23,7 @@ pip install virtualenv
 1. install Git
 
 ```bash
-brew install git
+sudo apt-get install git-core
 ```
 
 2. Set your name (replace `Your Name` with your first and last name, e.g., `Reuben Cummings`)
@@ -104,7 +51,7 @@ git config --global --list
 1. install
 
 ```bash
-brew install postgresql@10
+sudo apt-get install postgresql
 ```
 
 ### Magic (implementation of the file command)

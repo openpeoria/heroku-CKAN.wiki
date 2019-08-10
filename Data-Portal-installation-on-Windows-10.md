@@ -134,9 +134,9 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 - When the installation is finished uncheck 'Launch Stack Builder at exit"
 - If you do launch Stack Builder, just exit without adding any additional components.
 
-### Ensure the server is running
+### Start the pgAdmin tool
 
-1. Open [http://localhost:5050](http://localhost:5050), and you should see the pgAdmin4 client.
+1. The installation will have created a new program group called "PostgreSQL 11".  Within that program group, launch "pgAdmin 4".  This will launch the admin tool in your browser.  It will ask for a master password.  The password you remembered from earlier may not work, so you may need to reset the master password.
 
 ![](https://linuxhint.com/wp-content/uploads/2018/06/p1-2.png)
 

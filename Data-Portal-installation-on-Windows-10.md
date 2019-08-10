@@ -106,12 +106,17 @@ The following steps must be completed by typing the commands in the **Command Pr
 ```bash
 cd %USERPROFILE%\Projects\data-portal
 virtualenv --no-site-packages --python=C:\Python27\python.exe venv
-venv\Scripts\activate
 ```
 
-2. Install required Python libraries
+
+
+2. Close out the Command Prompt Window and then re-open it (this allows your environment variables to refresh)
+
+3. Install required Python libraries
 
 ```bash
+cd %USERPROFILE%\Projects\data-portal
+venv\Scripts\activate
 pip install -r requirements.txt -r dev-requirements.txt python-magic-bin
 ```
 

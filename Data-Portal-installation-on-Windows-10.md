@@ -125,6 +125,8 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 
 ## PostgreSQL setup
 
+Download and install PostgreSQL:[https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
+
 ### Ensure the server is running
 
 1. Open [http://localhost:5050](http://localhost:5050), and you should see the pgAdmin4 client.

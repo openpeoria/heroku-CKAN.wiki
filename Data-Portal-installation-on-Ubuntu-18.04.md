@@ -124,11 +124,10 @@ sudo service postgresql start
 ```bash
 sudo -u postgres createuser -U postgres ckan_default
 ```
-
-3. Create a PostgreSQL database
+3. By default potgres user is created without a password. So you need to create one.
 
 ```bash
-sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
+sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
 ```
 
 4. Open the `development.ini` file and edit line 47 
@@ -137,11 +136,15 @@ sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
 
 to replace `password` with the password you chose in step 3 above.
 
+
+5. Create a PostgreSQL database
+
 ```bash
-open development.ini
+sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
 ```
 
-5. Create database tables
+
+6. Create database tables
 
 ```bash
 paster --plugin=ckan db init -c development.ini
@@ -149,7 +152,7 @@ paster --plugin=ckan db init -c development.ini
 
 You should see `Initialising DB: SUCCESS`
 
-6. Start ckan
+7. Start ckan
 
 ```bash
 paster --plugin=ckan serve development.ini
@@ -157,7 +160,7 @@ paster --plugin=ckan serve development.ini
 
 You should see `serving on http://127.0.0.1:5000`
 
-7. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
+8. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
 
 Reference: 
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)

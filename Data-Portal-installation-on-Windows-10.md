@@ -2,12 +2,6 @@ Tested with CKAN 2.8.3 on Windows 10
 
 # Prerequisites
 
-## Open the Command Prompt
-
-1. Click the windows button in the lower-left corner of the screen
-2. Type "cmd" into the search field
-3. When the selection says "Command Prompt", press **Enter**
-
 ![](https://www.lifewire.com/thmb/XpNsxaLX2gymPkvkGMdD_UwahDI=/960x0/filters:no_upscale():max_bytes(150000):strip_icc()/002_how-to-open-command-prompt-2618089-5c6467fbc9e77c0001566ec6.jpg)
 
 ## Open the PowerShell
@@ -27,6 +21,12 @@ Tested with CKAN 2.8.3 on Windows 10
 ```powershell
 [Environment]::SetEnvironmentVariable("Path", "$env:Path;C:\Python27\;C:\Python27\Scripts\", "User")
 ```
+
+## Open the Command Prompt
+
+1. Click the windows button in the lower-left corner of the screen
+2. Type "cmd" into the search field
+3. When the selection says "Command Prompt", press **Enter**
 
 3. Install `virtualenv` to manage your Python environments by typing the following command in the **Command Prompt**:
 

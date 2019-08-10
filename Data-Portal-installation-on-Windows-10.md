@@ -152,7 +152,7 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 
 ![](https://linuxhint.com/wp-content/uploads/2018/06/p3-2.png)
 
-5. Click on **Privileges** tab and enable the permission for `Can login?` and `Create databases`
+5. Click on **Privileges** tab and enable the permission for `Can login?`
 
 ![](https://linuxhint.com/wp-content/uploads/2018/06/p4-2.png)
 

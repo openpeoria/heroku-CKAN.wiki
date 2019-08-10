@@ -20,7 +20,11 @@ The documentation states that the command line interface allows for creation of 
 ## Testing User Administration Functions
 Much of the functionality surrounding user administration is not functional in the 'localhost' configuration. For that reason it will be necessary to implement the production environment on a test or development server. When that is necessary, the method to start the server is different than for the development environment.
 
-Use the following command to 
+Before starting the server the following change will need to be made to the production.ini file.
 
-`paster --plugin=ckan serve production.ini port=5000 database_url=postgresql://ckan_default:PeoriaHackathon@0.0.0.0/ckan_default`
+`ckan.site_url = http://{IPV4 address}:5000`
+
+Use the following command to start the ckan server on a cloud server:
+
+`paster --plugin=ckan serve production.ini port=5000 database_url=postgresql://ckan_default:{password}@0.0.0.0/ckan_default`
 

@@ -105,7 +105,7 @@ The following steps must be completed by typing the commands in the **Command Pr
 
 ```bash
 cd %USERPROFILE%\Projects\data-portal
-virtualenv --no-site-packages --python=python2.7 venv
+virtualenv --no-site-packages --python=C:\Python27\python.exe venv
 venv\Scripts\activate
 ```
 

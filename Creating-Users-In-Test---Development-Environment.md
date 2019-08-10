@@ -17,3 +17,10 @@ The documentation states that the command line interface allows for creation of 
 
 `paster sysadmin add seanh email=seanh@localhost name=seanh -c /etc/ckan/default/production.ini`
 
+## Testing User Administration Functions
+Much of the functionality surrounding user administration is not functional in the 'localhost' configuration. For that reason it will be necessary to implement the production environment on a test or development server. When that is necessary, the method to start the server is different than for the development environment.
+
+Use the following command to 
+
+`paster --plugin=ckan serve production.ini port=5000 database_url=postgresql://ckan_default:PeoriaHackathon@0.0.0.0/ckan_default`
+

@@ -60,10 +60,6 @@ git config --global user.email "your@email.address"
 git config --global --list
 ```
 
-### PostgreSQL (relational database)
-
-1. install [pgadmin4-4.11-x86.exe](https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v4.11/windows/pgadmin4-4.11-x86.exe)
-
 # Git and GitHub
 
 ## Fork the `openpeoria/data-portal` repo
@@ -130,7 +126,7 @@ mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 
 ## PostgreSQL setup
 
-- Download PostgreSQL: [PostgreSQL 11.5](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
+- Download PostgreSQL: [postgresql-11.5-1](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
 - Once the download is complete, launch it to begin installing PostgreSQL 11
 - You will need to select a superuser password.  Remember it.
 - Other than that, though, you can follow all of the defaults (especially port, don't change the port).

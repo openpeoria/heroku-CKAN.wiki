@@ -127,7 +127,7 @@ sudo -u postgres createuser -U postgres ckan_default
 3. By default potgres user is created without a password. So you need to create one.
 
 ```bash
-sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+sudo -u postgres psql -c "ALTER USER ckan_default WITH PASSWORD 'password';"
 ```
 
 4. Open the `development.ini` file and edit line 47 

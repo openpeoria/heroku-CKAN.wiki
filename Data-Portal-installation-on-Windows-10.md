@@ -120,7 +120,7 @@ pip install -r requirements.txt -r dev-requirements.txt python-magic-bin
 1. Patch the `fanstatic_resources.py` file to work with Windows directories by typing the following command in the **Git Bash**.
 
 ```bash
-mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
+mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 ```
 
 ## PostgreSQL setup

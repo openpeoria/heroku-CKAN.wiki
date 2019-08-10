@@ -116,7 +116,7 @@ pip install -r requirements.txt -r dev-requirements.txt
 1. start the server
 
 ```bash
-sudo -u postgres pg_ctl -D /usr/local/var/postgres start
+sudo service postgresql start
 ```
 
 2. Create a PostgreSQL user

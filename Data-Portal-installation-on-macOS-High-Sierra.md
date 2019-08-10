@@ -216,6 +216,20 @@ You should see `serving on http://127.0.0.1:5000`
 
 7. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
 
+8. If you get an error similar to the following:
+
+In the browser: `Internal Server Error`
+In the terminal: `OSError: [Errno 13] Permission denied: '/tmp/default/session...'`
+
+You need to modify the directory permissions:
+
+```bash
+cd /tmp/default
+sudo chmod -R 755 session
+```
+
+
+
 Reference: 
 * [How to Install CKAN 1.7 on OS X 10.7 Lion](https://github.com/ckan/ckan/wiki/How-to-Install-CKAN-1.7-on-OS-X-10.7-Lion)
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)

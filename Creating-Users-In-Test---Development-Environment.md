@@ -24,6 +24,8 @@ Before starting the server the following change will need to be made to the prod
 
 `ckan.site_url = http://{IPV4 address}:5000`
 
+with the IPV4 address of the host domain inserted into the above entry.
+
 Use the following command to start the ckan server on a cloud server:
 
 `paster --plugin=ckan serve production.ini port=5000 database_url=postgresql://ckan_default:{password}@0.0.0.0/ckan_default`

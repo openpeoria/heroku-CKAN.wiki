@@ -128,6 +128,10 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 Download and install PostgreSQL: [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
 Choose version 11.5 Windows x86-64
 
+You will need to select a superuser password.
+Remember it.
+Other than that, though, you can follow all of the defaults (especially port, don't change the port).
+
 ### Ensure the server is running
 
 1. Open [http://localhost:5050](http://localhost:5050), and you should see the pgAdmin4 client.

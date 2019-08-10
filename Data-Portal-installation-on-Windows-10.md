@@ -22,6 +22,15 @@ Tested with CKAN 2.8.3 on Windows 10
 [Environment]::SetEnvironmentVariable("Path", "$env:Path;C:\Python27\;C:\Python27\Scripts\", "User")
 ```
 
+## PostgreSQL (relational database)
+
+1. Download PostgreSQL: [postgresql-11.5-1](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
+2. Once the download is complete, launch it to begin installing PostgreSQL 11
+3. You will need to select a superuser password.  Remember it.
+4. Other than that, though, you can follow all of the defaults (especially port, don't change the port).
+5. When the installation is finished uncheck 'Launch Stack Builder at exit"
+6. If you do launch Stack Builder, just exit without adding any additional components.
+
 ## Open the Command Prompt
 
 1. Click the windows button in the lower-left corner of the screen
@@ -104,8 +113,6 @@ cd %USERPROFILE%\Projects\data-portal
 virtualenv --no-site-packages --python=C:\Python27\python.exe venv
 ```
 
-
-
 2. Close out the Command Prompt Window and then re-open it (this allows your environment variables to refresh)
 
 3. Install required Python libraries
@@ -123,15 +130,6 @@ pip install -r requirements.txt -r dev-requirements.txt python-magic-bin
 ```bash
 mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 ```
-
-## PostgreSQL setup
-
-- Download PostgreSQL: [postgresql-11.5-1](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
-- Once the download is complete, launch it to begin installing PostgreSQL 11
-- You will need to select a superuser password.  Remember it.
-- Other than that, though, you can follow all of the defaults (especially port, don't change the port).
-- When the installation is finished uncheck 'Launch Stack Builder at exit"
-- If you do launch Stack Builder, just exit without adding any additional components.
 
 ### Start the pgAdmin tool
 

@@ -106,7 +106,7 @@ The following steps must be completed by typing the commands in the **Command Pr
 ```bash
 cd %USERPROFILE%\Projects\data-portal
 virtualenv --no-site-packages --python=python2.7 venv
-source venv/bin/activate
+venv\Scripts\activate
 ```
 
 2. Install required Python libraries

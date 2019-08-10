@@ -1,3 +1,4 @@
+# Creating Users from the Command Line
 While testing the server in a non-production environment you may notice a lack of support for user login / logout capability. Modern browsers will not function properly with a "localhost"-based URL.
 
 To test the user account management functionality you will need to run the production application on a server like heroku or a digital ocean droplet. There will be an update when the software can be made to work in a docker container.

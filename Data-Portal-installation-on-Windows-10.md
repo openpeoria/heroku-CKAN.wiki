@@ -131,6 +131,8 @@ pip install -r requirements.txt -r dev-requirements.txt python-magic-bin
 mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 ```
 
+## PostgreSQL setup
+
 ### Start the pgAdmin tool
 
 1. Search for and launch "pgAdmin 4".  This will open the admin tool in your browser.  It will ask for a master password.  The password you remembered from earlier may not work, so you may need to reset the master password.

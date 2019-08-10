@@ -34,7 +34,7 @@ Replace pass with the passwords you created for your ckan_default and datastore_
 
 Once the DataStore database and the users are created, the permissions on the DataStore and CKAN database have to be set. CKAN provides a paster command to help you correctly set these permissions.
 
-     paster --plugin=ckan datastore set-permissions -c development.ini | psql --set ON_ERROR_STOP=1
+    paster --plugin=ckan datastore set-permissions -c development.ini | psql --set ON_ERROR_STOP=1
 
 provide the path to the config file (development.ini)
 
@@ -42,6 +42,6 @@ provide the path to the config file (development.ini)
 
 The DataStore is now set-up. To test the set-up, (re)start CKAN and run the following command to list all DataStore resources:
 
-     curl -X GET "http://127.0.0.1:5000/api/3/action/datastore_search?resource_id=_table_metadata"
+    curl -X GET "http://127.0.0.1:5000/api/3/action/datastore_search?resource_id=_table_metadata"
 
 This should return a JSON page without errors.

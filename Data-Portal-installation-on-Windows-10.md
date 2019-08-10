@@ -125,7 +125,8 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 
 ## PostgreSQL setup
 
-Download and install PostgreSQL:[https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
+Download and install PostgreSQL: [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
+Choose version 11.5 Windows x86-64
 
 ### Ensure the server is running
 

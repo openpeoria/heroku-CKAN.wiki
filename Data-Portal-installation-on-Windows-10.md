@@ -130,10 +130,8 @@ mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 
 ## PostgreSQL setup
 
-- Download PostgreSQL: [https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
-
- - Once the download is complete, launch it to begin installing PostgreSQL 11
-
+- Download PostgreSQL: [PostgreSQL 11.5](https://www.enterprisedb.com/thank-you-downloading-postgresql?anid=1256714)
+- Once the download is complete, launch it to begin installing PostgreSQL 11
 - You will need to select a superuser password.  Remember it.
 - Other than that, though, you can follow all of the defaults (especially port, don't change the port).
 - When the installation is finished uncheck 'Launch Stack Builder at exit"
@@ -141,7 +139,7 @@ mv fanstatic_resources.py venv/src/ckan/ckan/lib/fanstatic_resources.py
 
 ### Start the pgAdmin tool
 
-1. The installation will have created a new program group called "PostgreSQL 11".  Within that program group, launch "pgAdmin 4".  This will launch the admin tool in your browser.  It will ask for a master password.  The password you remembered from earlier may not work, so you may need to reset the master password.
+1. Search for and launch "pgAdmin 4".  This will open the admin tool in your browser.  It will ask for a master password.  The password you remembered from earlier may not work, so you may need to reset the master password.
 
 ![](https://linuxhint.com/wp-content/uploads/2018/06/p1-2.png)
 

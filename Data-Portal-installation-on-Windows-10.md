@@ -125,12 +125,14 @@ mv fanstatic_resources.py src/ckan/ckan/lib/fanstatic_resources.py
 
 ## PostgreSQL setup
 
-Download and install PostgreSQL: [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
-Choose version 11.5 Windows x86-64
+- Download and install PostgreSQL: [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
 
-You will need to select a superuser password.
-Remember it.
-Other than that, though, you can follow all of the defaults (especially port, don't change the port).
+ - Choose version 11.5 Windows x86-64
+
+- You will need to select a superuser password.  Remember it.
+- Other than that, though, you can follow all of the defaults (especially port, don't change the port).
+- When the installation is finished uncheck 'Launch Stack Builder at exit"
+- If you do launch Stack Builder, just exit without adding any additional components.
 
 ### Ensure the server is running
 

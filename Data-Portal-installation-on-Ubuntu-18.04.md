@@ -163,7 +163,7 @@ You should see `serving on http://127.0.0.1:5000` message.
 Reference: 
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
 
-Going forward, whenever you want to be able to open CKAN page in your browser you will need to have your PostgreSQL service and your CKAN services to be running. This means that you will need to run the two commands from Step 1 and Step 7 in your CLI from your local  `data-portal` directory.
+Going forward, whenever you want to be able to open CKAN page in your browser you will need to have your PostgreSQL  and your CKAN services to be running. This means that you will need to run the two commands from Step 1 and Step 7 in your CLI from your local  `data-portal` directory.
 
 ```bash
 sudo service postgresql start
@@ -173,11 +173,11 @@ sudo service postgresql start
 paster --plugin=ckan serve development.ini
 ```
 
-Read more about how to work with CKAN CLI * [here](https://docs.ckan.org/en/2.8/maintaining/paster.html)
+(read more about how to work with CKAN CLI [here](https://docs.ckan.org/en/2.8/maintaining/paster.html))
 
 After running these two commands keep your CLI window open for the duration of time while you are browsing the CKAN page.
 
-When you are done browsing just close the page and if you don't need the PstgreSQL service to be up, run the command to stop the service.
+When you are done browsing just close the page and if you don't need the PostgreSQL service to be up, run the command to stop the service.
 
 ```bash
 sudo service postgresql stop

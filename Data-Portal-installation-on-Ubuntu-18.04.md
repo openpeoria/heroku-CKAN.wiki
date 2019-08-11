@@ -113,7 +113,7 @@ pip install -r requirements.txt -r dev-requirements.txt
 
 ## PostgreSQL setup
 
-1. start the server
+1. Start the server
 
 ```bash
 sudo service postgresql start
@@ -124,17 +124,17 @@ sudo service postgresql start
 ```bash
 sudo -u postgres createuser -U postgres ckan_default
 ```
-3. By default potgres user is created without a password. So you need to create one.
+3. By default, the user will be created without a password, so you need to create one.
 
 ```bash
-sudo -u postgres psql -c "ALTER USER ckan_default WITH PASSWORD 'password';"
+sudo -u postgres psql -c "ALTER USER ckan_default WITH PASSWORD 'your_password';"
 ```
 
-4. Open the `development.ini` file and edit line 47 
+4. Open the `development.ini` file and edit line 47, replacing `password` with the password you have created in step 3.
 
 `sqlalchemy.url = postgresql://ckan_default:password@localhost/ckan_default`
 
-to replace `password` with the password you chose in step 3 above.
+
 
 
 5. Create a PostgreSQL database

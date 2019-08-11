@@ -135,8 +135,6 @@ sudo -u postgres psql -c "ALTER USER ckan_default WITH PASSWORD 'your_password';
 `sqlalchemy.url = postgresql://ckan_default:password@localhost/ckan_default`
 
 
-
-
 5. Create a PostgreSQL database
 
 ```bash
@@ -150,7 +148,7 @@ sudo -u postgres createdb -U postgres -O ckan_default ckan_default -E utf-8
 paster --plugin=ckan db init -c development.ini
 ```
 
-You should see `Initialising DB: SUCCESS`
+You should see `Initialising DB: SUCCESS` message.
 
 7. Start ckan
 
@@ -158,9 +156,10 @@ You should see `Initialising DB: SUCCESS`
 paster --plugin=ckan serve development.ini
 ```
 
-You should see `serving on http://127.0.0.1:5000`
+You should see `serving on http://127.0.0.1:5000` message.
 
-8. Open [http://127.0.0.1:5000](http://127.0.0.1:5000), and you should see the CKAN front page.
+8. Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser and you should see the CKAN front page.
 
 Reference: 
 * [Installing CKAN from source](http://docs.ckan.org/en/latest/maintaining/installing/install-from-source.html)
+

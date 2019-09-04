@@ -15,7 +15,7 @@ Once the admin user is created, they may be granted sysadmin privileges with the
 
 The documentation states that the command line interface allows for creation of the user account and the granting of sysadmin privileges simultaneously as in the following example.
 
-`paster sysadmin add seanh email=seanh@localhost name=seanh -c /etc/ckan/default/production.ini`
+`paster sysadmin add seanh email=seanh@localhost name=seanh -c production.ini`
 
 ## Testing User Administration Functions
 Much of the functionality surrounding user administration is not functional in the 'localhost' configuration. For that reason it will be necessary to implement the production environment on a test or development server. When that is necessary, the method to start the server is different than for the development environment.

@@ -18,7 +18,7 @@ Create a database user called `datastore_default`. This user will be given read-
 
     sudo createuser -U postgres -S -D -R -P -l datastore_default
 
-Create the database (owned by ckan_default), which we’ll call datastore_default:
+Create the database (owned by `ckan_default`), which we’ll call `datastore_default`:
 
     sudo createdb -U postgres -O ckan_default datastore_default -E utf-8
 
